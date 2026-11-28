@@ -2,26 +2,68 @@ import React, { useState } from 'react';
 import { Sparkles, Rocket, Star, Compass, Moon } from 'lucide-react';
 
 export default function App() {
-  const [selectedGame, setSelectedGame] = useState<string>('space-mission');
+  const [selectedGame, setSelectedGame] = useState<'space-mission' | 'coming-soon'>('space-mission');
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-gradient-to-b from-[#09122C] via-[#13294B] to-[#1D4370] text-[#FDF6D8] font-sans selection:bg-[#F4C430] selection:text-[#09122C]">
-      
-      {/* ================= ORNAMEN LUKISAN STARRY NIGHT (SVG) ================= */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        {/* Bulan Sabit Emas Hangat di Pojok Kanan Atas */}
-        <div className="absolute top-10 right-10 md:right-20 w-24 h-24 rounded-full bg-[#F4C430] shadow-[0_0_60px_20px_rgba(244,196,48,0.45)] flex items-center justify-center">
-          <div className="w-20 h-20 rounded-full bg-[#0D1B3E] -translate-x-4 -translate-y-2" />
+    <div
+      style={{
+        minHeight: '100vh',
+        position: 'relative',
+        overflow: 'hidden',
+        background: 'linear-gradient(180deg, #09122C 0%, #13294B 55%, #1D4370 100%)',
+        color: '#FDF6D8',
+        fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+      }}
+    >
+      {/* ================= ORNAMEN LUKISAN STARRY NIGHT ================= */}
+      <div
+        style={{
+          pointerEvents: 'none',
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          overflow: 'hidden',
+        }}
+      >
+        {/* Bulan Sabit Emas Hangat */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '36px',
+            right: '48px',
+            width: '92px',
+            height: '92px',
+            borderRadius: '9999px',
+            backgroundColor: '#F4C430',
+            boxShadow: '0 0 55px 18px rgba(244, 196, 48, 0.45)',
+          }}
+        >
+          <div
+            style={{
+              position: 'absolute',
+              top: '-6px',
+              left: '-14px',
+              width: '78px',
+              height: '78px',
+              borderRadius: '9999px',
+              backgroundColor: '#0B1736',
+            }}
+          />
         </div>
 
-        {/* Pusaran Angin Langit Ala Sapuan Kuas Van Gogh */}
+        {/* Pusaran Angin & Sapuan Kuas Ala Van Gogh */}
         <svg
-          className="w-full h-full opacity-35"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            opacity: 0.38,
+          }}
           viewBox="0 0 1440 800"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
         >
-          {/* Pusaran Besar Tengah */}
           <path
             d="M250 260 C 400 120, 650 120, 780 260 C 890 380, 720 490, 580 410 C 480 350, 540 230, 650 260 C 710 280, 690 340, 630 330"
             stroke="#5C95CD"
@@ -36,7 +78,6 @@ export default function App() {
             strokeLinecap="round"
             strokeDasharray="20 30"
           />
-          {/* Gelombang Angin Kanan */}
           <path
             d="M860 220 C 1020 140, 1180 280, 1340 190"
             stroke="#7FB3D5"
@@ -51,7 +92,6 @@ export default function App() {
             strokeLinecap="round"
             strokeDasharray="15 25"
           />
-          {/* Gelombang Angin Kiri */}
           <path
             d="M-50 180 C 100 120, 210 240, 340 160"
             stroke="#5499C7"
@@ -61,24 +101,72 @@ export default function App() {
           />
         </svg>
 
-        {/* Bintang-Bintang Berpendar (Glowing Stars) */}
-        <div className="absolute top-20 left-[15%] w-4 h-4 rounded-full bg-[#F7DC6F] shadow-[0_0_25px_12px_rgba(247,220,111,0.6)] animate-pulse" />
-        <div className="absolute top-44 left-[38%] w-5 h-5 rounded-full bg-[#F4C430] shadow-[0_0_30px_14px_rgba(244,196,48,0.65)] animate-pulse" />
-        <div className="absolute top-16 left-[60%] w-3 h-3 rounded-full bg-[#FCF3CF] shadow-[0_0_20px_10px_rgba(252,243,207,0.5)] animate-pulse" />
-        <div className="absolute top-56 right-[25%] w-4 h-4 rounded-full bg-[#F4C430] shadow-[0_0_28px_12px_rgba(244,196,48,0.6)] animate-pulse" />
+        {/* Bintang-Bintang Berpendar */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '80px',
+            left: '15%',
+            width: '14px',
+            height: '14px',
+            borderRadius: '9999px',
+            backgroundColor: '#F7DC6F',
+            boxShadow: '0 0 24px 10px rgba(247, 220, 111, 0.65)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: '175px',
+            left: '38%',
+            width: '18px',
+            height: '18px',
+            borderRadius: '9999px',
+            backgroundColor: '#F4C430',
+            boxShadow: '0 0 30px 12px rgba(244, 196, 48, 0.65)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: '68px',
+            left: '60%',
+            width: '12px',
+            height: '12px',
+            borderRadius: '9999px',
+            backgroundColor: '#FCF3CF',
+            boxShadow: '0 0 20px 8px rgba(252, 243, 207, 0.55)',
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            top: '215px',
+            right: '24%',
+            width: '15px',
+            height: '15px',
+            borderRadius: '9999px',
+            backgroundColor: '#F4C430',
+            boxShadow: '0 0 26px 10px rgba(244, 196, 48, 0.6)',
+          }}
+        />
 
-        {/* Siluet Pohon Cemara & Bukit Khas Starry Night di Bagian Bawah */}
+        {/* Bukit & Pohon Cemara di Bagian Bawah */}
         <svg
-          className="absolute bottom-0 left-0 w-full h-48 md:h-64"
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            width: '100%',
+            height: '210px',
+          }}
           viewBox="0 0 1440 320"
           preserveAspectRatio="none"
         >
-          {/* Bukit Bergelombang */}
           <path
             fill="#0A1329"
             d="M0,224L80,213.3C160,203,320,181,480,192C640,203,800,245,960,245.3C1120,245,1280,203,1360,181.3L1440,160L1440,320L0,320Z"
           />
-          {/* Pohon Cemara Melengkung (Cypress Tree) di Kiri */}
           <path
             fill="#060B19"
             d="M110,320 C95,220 125,130 145,40 C165,120 185,210 175,320 Z"
@@ -87,86 +175,204 @@ export default function App() {
       </div>
 
       {/* ================= KONTEN UTAMA ================= */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-12">
-        
-        {/* Header / Judul */}
-        <header className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1B3B6F]/80 border border-[#F4C430]/50 text-[#F7DC6F] text-sm mb-4 shadow-lg">
-            <Moon className="w-4 h-4 text-[#F4C430]" />
+      <div
+        style={{
+          position: 'relative',
+          zIndex: 10,
+          maxWidth: '880px',
+          margin: '0 auto',
+          padding: '48px 24px',
+        }}
+      >
+        <header style={{ textAlign: 'center', marginBottom: '40px' }}>
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '6px 16px',
+              borderRadius: '9999px',
+              backgroundColor: 'rgba(27, 59, 111, 0.85)',
+              border: '1px solid rgba(244, 196, 48, 0.55)',
+              color: '#F7DC6F',
+              fontSize: '14px',
+              marginBottom: '16px',
+            }}
+          >
+            <Moon size={16} color="#F4C430" />
             <span>Starry Night Space Edition</span>
           </div>
 
           <h1
-            className="text-4xl md:text-6xl font-extrabold tracking-wide text-[#F7DC6F] drop-shadow-[0_4px_12px_rgba(244,196,48,0.45)]"
-            style={{ fontFamily: "'Georgia', serif" }}
+            style={{
+              fontSize: '44px',
+              fontWeight: 800,
+              letterSpacing: '1px',
+              color: '#F7DC6F',
+              fontFamily: "'Georgia', serif",
+              textShadow: '0 4px 14px rgba(244, 196, 48, 0.45)',
+              margin: 0,
+            }}
           >
             Mini Games Feby&apos;s
           </h1>
 
-          <p className="mt-3 text-[#C5D8F2] max-w-xl mx-auto text-base md:text-lg">
+          <p
+            style={{
+              marginTop: '12px',
+              color: '#C5D8F2',
+              maxWidth: '560px',
+              marginLeft: 'auto',
+              marginRight: 'auto',
+              fontSize: '16px',
+              lineHeight: 1.6,
+            }}
+          >
             Jelajahi galaksi penuh bintang berputar dan taklukkan misi luar angkasa di bawah langit malam Van Gogh.
           </p>
         </header>
 
-        {/* Menu Pilihan Mini-Game */}
-        <div className="flex flex-wrap justify-center gap-3 mb-8">
+        {/* Tombol Pilihan Game */}
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: '12px',
+            marginBottom: '28px',
+          }}
+        >
           <button
+            type="button"
             onClick={() => setSelectedGame('space-mission')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all cursor-pointer border ${
-              selectedGame === 'space-mission'
-                ? 'bg-[#F4C430] text-[#09122C] border-[#F7DC6F] shadow-[0_0_20px_rgba(244,196,48,0.5)] scale-105'
-                : 'bg-[#102347]/80 text-[#FDF6D8] border-[#5C95CD]/40 hover:border-[#F4C430]'
-            }`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 20px',
+              borderRadius: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              backgroundColor: selectedGame === 'space-mission' ? '#F4C430' : 'rgba(16, 35, 71, 0.85)',
+              color: selectedGame === 'space-mission' ? '#09122C' : '#FDF6D8',
+              border: '1px solid rgba(244, 196, 48, 0.65)',
+            }}
           >
-            <Rocket className="w-4 h-4" />
+            <Rocket size={16} />
             Misi Luar Angkasa
           </button>
 
           <button
+            type="button"
             onClick={() => setSelectedGame('coming-soon')}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold transition-all cursor-pointer border ${
-              selectedGame === 'coming-soon'
-                ? 'bg-[#F4C430] text-[#09122C] border-[#F7DC6F] shadow-[0_0_20px_rgba(244,196,48,0.5)] scale-105'
-                : 'bg-[#102347]/80 text-[#FDF6D8] border-[#5C95CD]/40 hover:border-[#F4C430]'
-            }`}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '8px',
+              padding: '10px 20px',
+              borderRadius: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+              backgroundColor: selectedGame === 'coming-soon' ? '#F4C430' : 'rgba(16, 35, 71, 0.85)',
+              color: selectedGame === 'coming-soon' ? '#09122C' : '#FDF6D8',
+              border: '1px solid rgba(244, 196, 48, 0.65)',
+            }}
           >
-            <Compass className="w-4 h-4" />
+            <Compass size={16} />
             Mini-Game Berikutnya
           </button>
         </div>
 
-        {/* Area Kanvas Game (Siap Diisi Logika Game Luar Angkasa) */}
-        <main className="bg-[#0D1B3E]/85 backdrop-blur-md border-2 border-[#F4C430]/50 rounded-3xl p-6 md:p-10 shadow-[0_0_40px_rgba(9,18,44,0.9)]">
+        {/* Kanvas Utama */}
+        <main
+          style={{
+            backgroundColor: 'rgba(13, 27, 62, 0.88)',
+            border: '2px solid rgba(244, 196, 48, 0.5)',
+            borderRadius: '24px',
+            padding: '36px 24px',
+            boxShadow: '0 0 40px rgba(9, 18, 44, 0.9)',
+            textAlign: 'center',
+          }}
+        >
           {selectedGame === 'space-mission' ? (
-            <div className="text-center py-10">
-              <div className="w-20 h-20 mx-auto mb-5 rounded-full bg-[#1B3B6F] border-2 border-[#F4C430] flex items-center justify-center shadow-[0_0_25px_rgba(244,196,48,0.4)]">
-                <Rocket className="w-10 h-10 text-[#F4C430]" />
+            <div>
+              <div
+                style={{
+                  width: '76px',
+                  height: '76px',
+                  margin: '0 auto 20px',
+                  borderRadius: '9999px',
+                  backgroundColor: '#1B3B6F',
+                  border: '2px solid #F4C430',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  boxShadow: '0 0 24px rgba(244, 196, 48, 0.4)',
+                }}
+              >
+                <Rocket size={36} color="#F4C430" />
               </div>
 
-              <h2 className="text-2xl md:text-3xl font-bold text-[#F7DC6F] mb-2">
+              <h2
+                style={{
+                  fontSize: '26px',
+                  fontWeight: 700,
+                  color: '#F7DC6F',
+                  margin: '0 0 8px',
+                }}
+              >
                 Arena Game Luar Angkasa
               </h2>
-              <p className="text-[#C5D8F2] max-w-md mx-auto mb-6">
+              <p
+                style={{
+                  color: '#C5D8F2',
+                  maxWidth: '460px',
+                  margin: '0 auto 24px',
+                  lineHeight: 1.6,
+                }}
+              >
                 Area ini sudah siap! Ceritakan mekanik game luar angkasa yang kamu mau untuk dipasang di sini.
               </p>
 
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#162F5B] border border-[#5C95CD]/40 text-sm text-[#F7DC6F]">
-                <Sparkles className="w-4 h-4" />
+              <div
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '8px 16px',
+                  borderRadius: '10px',
+                  backgroundColor: '#162F5B',
+                  border: '1px solid rgba(92, 149, 205, 0.45)',
+                  fontSize: '14px',
+                  color: '#F7DC6F',
+                }}
+              >
+                <Sparkles size={16} />
                 <span>Menunggu detail aturan game dari Feby...</span>
               </div>
             </div>
           ) : (
-            <div className="text-center py-12">
-              <Star className="w-12 h-12 text-[#F4C430] mx-auto mb-3 animate-spin" style={{ animationDuration: '8s' }} />
-              <h3 className="text-xl font-bold text-[#F7DC6F]">Slot Game Tambahan</h3>
-              <p className="text-[#C5D8F2] mt-1">Bisa diisi mini-game luar angkasa kedua nanti.</p>
+            <div style={{ padding: '24px 0' }}>
+              <Star size={44} color="#F4C430" style={{ margin: '0 auto 12px' }} />
+              <h3 style={{ fontSize: '22px', fontWeight: 700, color: '#F7DC6F', margin: 0 }}>
+                Slot Game Tambahan
+              </h3>
+              <p style={{ color: '#C5D8F2', marginTop: '8px' }}>
+                Bisa diisi mini-game luar angkasa kedua nanti.
+              </p>
             </div>
           )}
         </main>
 
-        {/* Footer */}
-        <footer className="text-center mt-10 text-sm text-[#8FB3D9]">
-          Dibuat dengan ✨ oleh <span className="text-[#F7DC6F] font-semibold">Feby Calista Balqis</span>
+        <footer
+          style={{
+            textAlign: 'center',
+            marginTop: '36px',
+            fontSize: '14px',
+            color: '#8FB3D9',
+          }}
+        >
+          Dibuat dengan ✨ oleh <strong style={{ color: '#F7DC6F' }}>Feby Calista Balqis</strong>
         </footer>
       </div>
     </div>
