@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+html,
+:root {
+  min-height: 100%;
+  background: #09122c;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
