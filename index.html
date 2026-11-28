@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Zone - Portal Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🎮 ARCADE ZONE</h1>
+        <p>Mainkan mini-game dan jelajahi dunia gaming!</p>
+    </header>
+
+    <main>
+        <!-- Bagian Mini-Game Interaktif -->
+        <section class="game-container">
+            <h2>Mini-Game: Tangkap Bintang! ⭐</h2>
+            <p>Skor: <span id="score">0</span> | Waktu: <span id="time">15</span> detik</p>
+            <div id="game-area">
+                <div id="target">⭐</div>
+            </div>
+            <button id="start-btn" onclick="startGame()">Mulai Main</button>
+        </section>
+
+        <!-- Bagian Daftar Game Favorit -->
+        <section class="catalog">
+            <h2>Rekomendasi Game</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Cyber Adventure</h3>
+                    <p>Genre: RPG / Action</p>
+                </div>
+                <div class="card">
+                    <h3>Pixel Racer</h3>
+                    <p>Genre: Racing / Arcade</p>
+                </div>
+                <div class="card">
+                    <h3>Sakura Quest</h3>
+                    <p>Genre: Fantasy / Puzzle</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
